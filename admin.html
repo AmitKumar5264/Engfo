@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin-allow-popups"/>
+  <meta http-equiv="Cross-Origin-Embedder-Policy" content="require-corp"/>
+  <title>Engfo Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin-style.css"/>
+</head>
+<body>
+
+<div class="admin-container">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <svg width="32" height="32" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="18" fill="white"/>
+        <g class="nav-tie">
+          <polygon points="13,11 23,11 21,16 15,16" fill="#7C3AED"/>
+          <rect x="16" y="16" width="4" height="3" fill="#6D28D9"/>
+          <polygon points="14,19 22,19 21,29 18,31 15,29" fill="#A855F7"/>
+          <polygon points="16,19 20,19 19.5,27 18,28.5 16.5,27" fill="#C084FC"/>
+        </g>
+      </svg>
+      <h1>Engfo Admin</h1>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="switchTab('dashboard')">
+        <span class="icon">📊</span>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('users')">
+        <span class="icon">👥</span>
+        <span>Users</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('vocab')">
+        <span class="icon">📚</span>
+        <span>Vocab Sets</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('quizzes')">
+        <span class="icon">📝</span>
+        <span>Quizzes</span>
+      </button>
+      <button class="nav-item" onclick="switchTab('analytics')">
+        <span class="icon">📈</span>
+        <span>Analytics</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="logout-btn" onclick="handleAdminLogout()">
+        <span class="icon">🚪</span>
+        <span>Exit Admin</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- HEADER -->
+    <header class="top-bar">
+      <div class="admin-info">
+        <div class="admin-avatar">A</div>
+        <div>
+          <div class="admin-name">Administrator</div>
+          <div class="admin-role">Super Admin</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="time-display" id="time-display">--:--</div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD TAB -->
+    <section id="tab-dashboard" class="tab-content active">
+      <div class="page-header">
+        <h2>Dashboard</h2>
+        <p>System overview and key metrics</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-content">
+            <div class="stat-value" id="stat-users">0</div>
+            <div class="stat-label">Total Users</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-content">
+            <div class="stat-value" id="stat-avg-xp">0</div>
+            <div class="stat-label">Avg User XP</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-content">
+            <div class="stat-value" id="stat-vocab">0</div>
+            <div class="stat-label">Vocab Sets</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📝</div>
+          <div class="stat-content">
+            <div class="stat-value" id="stat-quizzes">0</div>
+            <div class="stat-label">Quiz Sets</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <h3>Recent Users</h3>
+          <div class="user-list" id="recent-users">
+            <p class="empty-state">No users yet</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>System Status</h3>
+          <div class="status-list">
+            <div class="status-item">
+              <span class="status-dot online"></span>
+              <span>Database: Connected</span>
+            </div>
+            <div class="status-item">
+              <span class="status-dot online"></span>
+              <span>Auth System: Active</span>
+            </div>
+            <div class="status-item">
+              <span class="status-dot online"></span>
+              <span>Content Server: Running</span>
+            </div>
+            <div class="status-item">
+              <span class="status-dot online"></span>
+              <span>Analytics: Tracking</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USERS TAB -->
+    <section id="tab-users" class="tab-content">
+      <div class="page-header">
+        <h2>Users Management</h2>
+        <button class="btn btn-primary" onclick="openAddUserModal()">+ Add New User</button>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="user-search" placeholder="Search users by name or email..." onkeyup="filterUsers()">
+        <select id="user-sort" onchange="sortUsers()">
+          <option value="name">Sort by Name</option>
+          <option value="xp">Sort by XP</option>
+          <option value="joined">Sort by Joined</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>User ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>XP</th>
+              <th>Joined</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody">
+            <tr class="empty-row">
+              <td colspan="7" class="empty-state">No users found. Add a new user to get started.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VOCAB SETS TAB -->
+    <section id="tab-vocab" class="tab-content">
+      <div class="page-header">
+        <h2>Vocabulary Sets</h2>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary" onclick="openAddVocabModal()">+ Manual</button>
+          <button class="btn btn-primary" onclick="openGenerateModal('vocab')">🤖 Generate with AI</button>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="vocab-search" placeholder="Search vocab sets..." onkeyup="filterVocab()">
+      </div>
+
+      <div class="vocab-grid" id="vocab-grid">
+        <p class="empty-state">No vocabulary sets yet. Create one to get started.</p>
+      </div>
+    </section>
+
+    <!-- QUIZZES TAB -->
+    <section id="tab-quizzes" class="tab-content">
+      <div class="page-header">
+        <h2>Quiz Sets</h2>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-secondary" onclick="openAddQuizModal()">+ Manual</button>
+          <button class="btn btn-primary" onclick="openGenerateModal('quiz')">🤖 Generate with AI</button>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="quiz-search" placeholder="Search quizzes..." onkeyup="filterQuizzes()">
+      </div>
+
+      <div class="quizzes-grid" id="quizzes-grid">
+        <p class="empty-state">No quizzes yet. Create one to get started.</p>
+      </div>
+    </section>
+
+    <!-- ANALYTICS TAB -->
+    <section id="tab-analytics" class="tab-content">
+      <div class="page-header">
+        <h2>Analytics & Reports</h2>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="card">
+          <h3>Top Users by XP</h3>
+          <div class="leaderboard" id="top-users">
+            <p class="empty-state">No user data</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Activity Summary</h3>
+          <div class="activity-summary">
+            <div class="activity-item">
+              <div class="activity-label">Vocab Cards Learned</div>
+              <div class="activity-value" id="activity-vocab">0</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-label">Quizzes Completed</div>
+              <div class="activity-value" id="activity-quizzes">0</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-label">Total Study Hours</div>
+              <div class="activity-value" id="activity-hours">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- MODALS -->
+
+<!-- ADD USER MODAL -->
+<div id="modal-add-user" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Add New User</h2>
+      <button class="close-btn" onclick="closeModal('modal-add-user')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="add-user-form" onsubmit="saveUser(event)">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="user-name" required placeholder="Enter user full name">
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="user-email" required placeholder="Enter user email">
+        </div>
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" id="user-password" required placeholder="Set initial password">
+        </div>
+        <div class="form-group">
+          <label>Initial XP</label>
+          <input type="number" id="user-xp" value="0" min="0" placeholder="Initial XP points">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-add-user')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT USER MODAL -->
+<div id="modal-edit-user" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Edit User</h2>
+      <button class="close-btn" onclick="closeModal('modal-edit-user')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="edit-user-form" onsubmit="updateUser(event)">
+        <div class="form-group">
+          <label>User ID</label>
+          <input type="text" id="edit-user-id" disabled>
+        </div>
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="edit-user-name" required>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="edit-user-email" required>
+        </div>
+        <div class="form-group">
+          <label>XP Points</label>
+          <input type="number" id="edit-user-xp" min="0">
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="edit-user-status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+            <option value="suspended">Suspended</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-edit-user')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ADD VOCAB MODAL -->
+<div id="modal-add-vocab" class="modal">
+  <div class="modal-content modal-wide">
+    <div class="modal-header">
+      <h2>Add New Vocabulary Set</h2>
+      <button class="close-btn" onclick="closeModal('modal-add-vocab')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="add-vocab-form" onsubmit="saveVocabSet(event)">
+        <div class="form-group">
+          <label>Set Name *</label>
+          <input type="text" id="vocab-name" required placeholder="e.g., Daily Life, Business">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="vocab-desc" placeholder="Describe this vocabulary set" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Difficulty Level</label>
+          <select id="vocab-level">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+        <div id="vocab-cards-container">
+          <label>Vocabulary Cards</label>
+          <div id="vocab-cards-list"></div>
+          <button type="button" class="btn btn-secondary" onclick="addVocabCard()">+ Add Card</button>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-add-vocab')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Set</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ADD QUIZ MODAL -->
+<div id="modal-add-quiz" class="modal">
+  <div class="modal-content modal-wide">
+    <div class="modal-header">
+      <h2>Add New Quiz Set</h2>
+      <button class="close-btn" onclick="closeModal('modal-add-quiz')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="add-quiz-form" onsubmit="saveQuizSet(event)">
+        <div class="form-group">
+          <label>Quiz Name *</label>
+          <input type="text" id="quiz-name" required placeholder="e.g., Present Continuous">
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="quiz-desc" placeholder="Describe this quiz" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Topic (Grammar)</label>
+          <select id="quiz-topic">
+            <option value="tenses">Tenses</option>
+            <option value="articles">Articles</option>
+            <option value="prepositions">Prepositions</option>
+            <option value="pronouns">Pronouns</option>
+          </select>
+        </div>
+        <div id="quiz-questions-container">
+          <label>Questions</label>
+          <div id="quiz-questions-list"></div>
+          <button type="button" class="btn btn-secondary" onclick="addQuizQuestion()">+ Add Question</button>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-add-quiz')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Quiz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast"></div>
+
+<script type="module" src="admin.js"></script>
+
+</body>
+</html>

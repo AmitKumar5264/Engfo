@@ -1,0 +1,15 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/landing.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/app",
+      "destination": "/index.html",
+      "permanent": false
+    }
+  ]
+}

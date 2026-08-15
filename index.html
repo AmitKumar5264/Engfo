@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Engfo — Learn English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="go('home')">
+    <svg width="36" height="36" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="18" fill="white"/>
+      <g class="nav-tie">
+        <polygon points="13,11 23,11 21,16 15,16" fill="#7C3AED"/>
+        <rect x="16" y="16" width="4" height="3" fill="#6D28D9"/>
+        <polygon points="14,19 22,19 21,29 18,31 15,29" fill="#A855F7"/>
+        <polygon points="16,19 20,19 19.5,27 18,28.5 16.5,27" fill="#C084FC"/>
+      </g>
+    </svg>
+    <span class="nav-logo-text">engfo</span>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="go('home')">🏠 Home</button>
+    <button class="nav-tab" onclick="go('vocab')">🃏 Vocab</button>
+    <button class="nav-tab" onclick="go('grammar')">📚 Grammar</button>
+    <button class="nav-tab" onclick="go('speak')">🎤 Speak</button>
+    <button class="nav-tab" onclick="go('chat')">🤖 AI Chat</button>
+    <button class="nav-tab" onclick="go('leaderboard')">🏆 Top</button>
+  </div>
+  <div class="user-area">
+    <div class="user-avatar" id="user-avatar">?</div>
+    <div class="user-info">
+      <div class="user-name" id="user-name">Loading...</div>
+      <div class="user-xp">⚡ 0 XP</div>
+    </div>
+    <button class="logout-btn" onclick="handleLogout()">Log out</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="screen-home" class="screen active">
+  <div class="hero">
+    <div class="mascot-row">
+      <svg class="penguin-svg" width="160" height="200" viewBox="0 0 160 200">
+        <ellipse cx="80" cy="195" rx="36" ry="6" fill="rgba(168,85,247,0.2)"/>
+        <ellipse cx="80" cy="138" rx="44" ry="52" fill="white"/>
+        <ellipse cx="80" cy="132" rx="44" ry="50" fill="#1A0A2E"/>
+        <ellipse cx="80" cy="142" rx="30" ry="40" fill="white"/>
+        <ellipse cx="34" cy="138" rx="13" ry="28" fill="#1A0A2E" transform="rotate(-8,34,138)"/>
+        <ellipse cx="126" cy="138" rx="13" ry="28" fill="#1A0A2E" transform="rotate(8,126,138)"/>
+        <ellipse cx="66" cy="188" rx="14" ry="7" fill="#FBBF24" transform="rotate(-8,66,188)"/>
+        <ellipse cx="94" cy="188" rx="14" ry="7" fill="#FBBF24" transform="rotate(8,94,188)"/>
+        <ellipse cx="57" cy="191" rx="7" ry="5" fill="#F59E0B"/>
+        <ellipse cx="68" cy="193" rx="7" ry="5" fill="#F59E0B"/>
+        <ellipse cx="90" cy="193" rx="7" ry="5" fill="#F59E0B"/>
+        <ellipse cx="101" cy="191" rx="7" ry="5" fill="#F59E0B"/>
+        <circle cx="80" cy="75" r="42" fill="#1A0A2E"/>
+        <ellipse cx="80" cy="82" rx="28" ry="32" fill="white"/>
+        <g class="eye-group">
+          <circle cx="67" cy="72" r="11" fill="white"/>
+          <circle cx="93" cy="72" r="11" fill="white"/>
+          <circle cx="68" cy="73" r="7" fill="#0a0612"/>
+          <circle cx="94" cy="73" r="7" fill="#0a0612"/>
+          <circle cx="68" cy="73" r="7" fill="none" stroke="#A855F7" stroke-width="2"/>
+          <circle cx="94" cy="73" r="7" fill="none" stroke="#A855F7" stroke-width="2"/>
+          <circle cx="69" cy="73" r="4" fill="#0a0612"/>
+          <circle cx="95" cy="73" r="4" fill="#0a0612"/>
+          <circle cx="71" cy="70" r="2" fill="white"/>
+          <circle cx="97" cy="70" r="2" fill="white"/>
+        </g>
+        <polygon points="74,88 86,88 80,98" fill="#FBBF24"/>
+        <line x1="74" y1="88" x2="86" y2="88" stroke="#F59E0B" stroke-width="1.2"/>
+        <ellipse cx="56" cy="84" rx="8" ry="5" fill="rgba(255,150,180,0.35)"/>
+        <ellipse cx="104" cy="84" rx="8" ry="5" fill="rgba(255,150,180,0.35)"/>
+        <clipPath id="body-clip">
+          <ellipse cx="80" cy="142" rx="30" ry="40"/>
+        </clipPath>
+        <g class="tie-group" clip-path="url(#body-clip)">
+          <polygon points="70,108 90,108 86,116 74,116" fill="#7C3AED"/>
+          <rect x="77" y="116" width="6" height="4" fill="#581C87"/>
+          <polygon points="74,120 86,120 90,158 80,166 70,158" fill="#A855F7"/>
+          <polygon points="77,120 83,120 85,152 80,158 75,152" fill="#C084FC"/>
+          <polygon points="75,155 85,155 80,166" fill="#7C3AED"/>
+        </g>
+      </svg>
+      <div class="speech-bubble">
+        👋 Welcome to<br>
+        <strong style="color:#A855F7;font-size:16px">engfo!</strong><br>
+        <span style="font-size:12px;color:#7B6AA0;font-weight:500">Let's learn English<br>together 🎉</span>
+      </div>
+    </div>
+    <h1>Learn English.<br><em>Actually enjoy it.</em></h1>
+    <p>Flashcards, grammar quizzes, AI chat & pronunciation — all in one place. Designed to feel like a game, not a textbook.</p>
+    <button class="btn-primary" onclick="go('vocab')">Start Learning →</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card featured"><div class="mc-icon">⚡</div><div class="mc-val" id="stat-xp">—</div><div class="mc-lbl">XP Points</div></div>
+    <div class="stat-card"><div class="mc-icon">🔥</div><div class="mc-val" id="stat-streak">—</div><div class="mc-lbl">Day Streak</div></div>
+    <div class="stat-card"><div class="mc-icon">📖</div><div class="mc-val" id="stat-words">—</div><div class="mc-lbl">Words Known</div></div>
+    <div class="stat-card"><div class="mc-icon">🎯</div><div class="mc-val" id="stat-lessons">—</div><div class="mc-lbl">Lessons Done</div></div>
+  </div>
+
+  <div class="progress-section">
+    <div class="ps-title">Your Progress This Week</div>
+    <div class="prog-item">
+      <div class="prog-top"><span>🃏 Vocabulary</span><span id="vocab-progress">Level 1 · 0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="vocab-bar" style="width:0%"></div></div>
+    </div>
+    <div class="prog-item">
+      <div class="prog-top"><span>📚 Grammar</span><span id="grammar-progress">Level 1 · 0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="grammar-bar" style="width:0%"></div></div>
+    </div>
+    <div class="prog-item">
+      <div class="prog-top"><span>🎤 Speaking</span><span id="speaking-progress">Level 1 · 0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="speaking-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card" onclick="go('vocab')">
+      <div class="fc-chip chip-hot">🔥 Most Popular</div>
+      <span class="fc-icon">🃏</span>
+      <div class="fc-title">Flashcards</div>
+      <div class="fc-desc">Master new words with smart flip cards. Tap, learn, repeat.</div>
+    </div>
+    <div class="feature-card" onclick="go('grammar')">
+      <div class="fc-chip chip-new">✨ New Lessons</div>
+      <span class="fc-icon">📚</span>
+      <div class="fc-title">Grammar</div>
+      <div class="fc-desc">Bite-sized lessons with instant quizzes. No boring textbooks.</div>
+    </div>
+    <div class="feature-card" onclick="go('speak')">
+      <span class="fc-icon">🎤</span>
+      <div class="fc-title">Pronunciation</div>
+      <div class="fc-desc">Speak out loud and get instant feedback. Train your accent.</div>
+    </div>
+    <div class="feature-card" onclick="go('chat')">
+      <span class="fc-icon">🤖</span>
+      <div class="fc-title">AI Chat</div>
+      <div class="fc-desc">Practice with Aria — your AI tutor. No judgment, just real English.</div>
+    </div>
+  </div>
+</div>
+
+<!-- VOCAB -->
+<div id="screen-vocab" class="screen">
+  <div class="sec-title">🃏 Flashcards</div>
+  <div class="vocab-set-row" id="vocab-tags-container"></div>
+  <div class="vocab-progress" id="vp">Card 1 of 6 · Daily Life</div>
+  <div class="flashcard" onclick="flip()">
+    <div class="card-inner" id="ci">
+      <div class="card-front">
+        <div class="cw" id="cw">Ambitious</div>
+        <div class="ch">Tap to reveal meaning 👆</div>
+      </div>
+      <div class="card-back">
+        <div class="ct" id="ct">Having big goals</div>
+        <div class="ce" id="ce">"She is ambitious — she wants to be a doctor."</div>
+      </div>
+    </div>
+  </div>
+  <div class="card-controls">
+    <button class="btn-card btn-wrong" onclick="nxt(false)">✗ Don't know</button>
+    <button class="btn-card btn-flip" onclick="flip()">Flip Card</button>
+    <button class="btn-card btn-right" onclick="nxt(true)">✓ Got it!</button>
+  </div>
+</div>
+
+<!-- GRAMMAR -->
+<div id="screen-grammar" class="screen">
+  <div class="sec-title">📚 Grammar Lessons</div>
+  <div id="llv">
+    <div class="lesson-list" id="grammar-list"></div>
+  </div>
+  <div id="qv" style="display:none">
+    <div class="quiz-box">
+      <div class="quiz-info" style="font-size:14px;font-weight:600;color:var(--text2);margin-bottom:12px;text-align:center;">Lesson: <span id="current-quiz-name"></span></div>
+      <div class="quiz-bar"><div class="quiz-fill" id="qf" style="width:0%"></div></div>
+      <div class="quiz-q" id="qq"></div>
+      <div class="quiz-options" id="qo"></div>
+      <div class="quiz-feedback" id="qfb"></div>
+    </div>
+    <br>
+    <button class="btn-sec" onclick="document.getElementById('qv').style.display='none';document.getElementById('llv').style.display='block'">← Back to lessons</button>
+  </div>
+</div>
+
+<!-- SPEAK -->
+<div id="screen-speak" class="screen">
+  <div class="sec-title">🎤 Pronunciation</div>
+  <div class="speak-sentence">
+    <span>Read this out loud:</span>
+    <span id="stx" style="font-size:20px;color:#fff;font-weight:700">"The weather is beautiful today."</span>
+  </div>
+  <!-- NEW: Live transcript during speech -->
+  <div class="speak-live" id="live-transcript" style="display:none">
+    <div style="font-size:12px;color:#7B6AA0;margin-bottom:6px">Hearing:</div>
+    <div id="st" style="background:var(--card2);padding:12px;border-radius:12px;font-weight:500;min-height:24px">Listening...</div>
+  </div>
+  <!-- NEW: Waveform visualizer -->
+  <canvas id="waveform" width="320" height="60" style="display:none;width:100%;height:60px;border-radius:12px;background:rgba(168,85,247,0.08);margin:12px 0"></canvas>
+  <button class="mic-btn" id="mb" onclick="toggleMic()">🎤</button>
+  <div class="speak-status" id="ss">Tap the mic and speak clearly</div>
+  <!-- NEW: Detailed AI results -->
+  <div id="speech-result" class="speech-result" style="display:none;margin-top:20px">
+    <div class="score-row">
+      <div><span class="metric-label">Accuracy</span><span class="metric-val" id="accuracy">--%</span></div>
+      <div><span class="metric-label">Fluency</span><span class="metric-val" id="fluency">--%</span></div>
+      <div><span class="metric-label">Clarity</span><span class="metric-val" id="clarity">--%</span></div>
+    </div>
+    <div class="score-overall">
+      <span class="overall-label">Overall:</span>
+      <span class="overall-val" id="overall-score">--</span>
+    </div>
+    <div class="feedback-section">
+      <div class="feedback-badge" id="badge"></div>
+      <div class="feedback-text" id="feedback-text"></div>
+      <div class="tips-list" id="tips"></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-bottom:24px">
+    <button class="btn-sec" onclick="nextS()">Next sentence →</button>
+  </div>
+  <div style="font-size:11px;font-weight:700;color:#7B6AA0;text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px">Quick Practice Phrases</div>
+  <div class="speak-tips">
+    <div class="speak-tip" onclick="setST(this.innerText)">How are you doing?</div>
+    <div class="speak-tip" onclick="setST(this.innerText)">I would like to order...</div>
+    <div class="speak-tip" onclick="setST(this.innerText)">Could you repeat that?</div>
+    <div class="speak-tip" onclick="setST(this.innerText)">I'm from India.</div>
+    <div class="speak-tip" onclick="setST(this.innerText)">What time does it start?</div>
+    <div class="speak-tip" onclick="setST(this.innerText)">Nice to meet you!</div>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div id="screen-chat" class="screen">
+  <div class="sec-title">🤖 AI English Tutor</div>
+  <div class="chat-suggest">
+    <button class="suggest-btn" onclick="sg('Tell me about yourself')">Tell me about yourself</button>
+    <button class="suggest-btn" onclick="sg('Correct my English please')">Correct my English</button>
+    <button class="suggest-btn" onclick="sg('Give me a vocabulary challenge')">Vocab challenge</button>
+    <button class="suggest-btn" onclick="sg('How do I use Present Perfect?')">Grammar help</button>
+  </div>
+  <div class="chat-area">
+    <div class="chat-msgs" id="cm">
+      <div class="msg bot">
+        <div class="bot-name">Aria · Engfo AI Tutor</div>
+        Hey! 👋 I'm Aria, your personal English tutor on Engfo! I can help you practise conversation, fix grammar, teach vocabulary, and more. What would you like to work on today?
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="cinp" placeholder="Type in English... I'll help you!" onkeydown="if(event.key==='Enter')sendC()"/>
+      <button class="chat-send" onclick="sendC()">➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEADERBOARD -->
+<div id="screen-leaderboard" class="screen">
+  <div class="sec-title">🏆 Leaderboard</div>
+  <div class="leaderboard" id="leaderboard-container">
+    <div class="lb-header"><h3>Top Learners</h3></div>
+    <div id="lb-list"><p style="text-align:center;color:#7B6AA0;padding:20px">Loading...</p></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<!-- ✅ Firebase Auth only — no Firestore imports -->
+<script>
+  window.__clerk_publishable_key = 'pk_test_YmlnLWNvdWdhci04MC5jbGVyay5hY2NvdW50cy5kZXYk';
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@clerk/clerk-js@5/dist/clerk.browser.js"
+  data-clerk-publishable-key="pk_test_YmlnLWNvdWdhci04MC5jbGVyay5hY2NvdW50cy5kZXYk"></script>
+<script src="script.js"></script>
+<script>
+async function initClerk() {
+  const clerk = window.Clerk;
+  await clerk.load({ appearance: { variables: { colorPrimary: '#A855F7', fontFamily: 'Poppins, sans-serif' } } });
+
+  if (!clerk.user) {
+    window.location.href = 'getstarted.html';
+    return;
+  }
+
+  const user = clerk.user;
+  const name = user.firstName || user.username || user.primaryEmailAddress?.emailAddress?.split('@')[0] || 'User';
+
+  document.getElementById('user-name').textContent = name;
+  const avatarEl = document.getElementById('user-avatar');
+  if (user.imageUrl) {
+    avatarEl.innerHTML = '<img src="' + user.imageUrl + '" style="width:100%;height:100%;border-radius:50%;object-fit:cover"/>';
+  } else {
+    avatarEl.textContent = name.charAt(0).toUpperCase();
+  }
+
+  await window.setupUserData({
+    uid: user.id,
+    displayName: name,
+    email: user.primaryEmailAddress?.emailAddress || '',
+    photoURL: user.imageUrl || ''
+  });
+
+  loadLeaderboard();
+}
+
+window.handleLogout = async () => {
+  const clerk = window.Clerk;
+  await clerk.load();
+  await clerk.signOut();
+  localStorage.removeItem('lastUserData');
+  window.location.href = 'landing.html';
+};
+
+async function loadLeaderboard() {
+  try {
+    const res = await fetch('/api/leaderboard');
+    if (!res.ok) return;
+    const data = await res.json();
+    const list = document.getElementById('lb-list');
+    if (!list) return;
+    const medals = ['🥇','🥈','🥉'];
+    list.innerHTML = data.map((u, i) => `
+      <div class="lb-row">
+        <div class="lb-rank">${medals[i] || (i+1)}</div>
+        <div class="lb-avatar">${u.displayName.charAt(0).toUpperCase()}</div>
+        <div class="lb-info">
+          <div class="lb-name">${u.displayName}</div>
+          <div class="lb-streak">📖 ${u.wordsKnown} words · 🎯 ${u.lessonsDone} lessons</div>
+        </div>
+        <div class="lb-xp">${u.xp.toLocaleString()} XP</div>
+      </div>
+    `).join('');
+  } catch(err) { console.warn('Leaderboard failed:', err); }
+}
+
+document.addEventListener('DOMContentLoaded', initClerk);
+</script>
+</body>
+</html>
